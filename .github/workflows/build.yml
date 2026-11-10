@@ -36,12 +36,20 @@ jobs:
         id: upstream
         run: echo "revision=$(git -C .upstream/uBlock rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      - name: Check out media-controls 1.1.6
+        uses: actions/checkout@v4
+        with:
+          repository: wallneradam/anypwa-media-controls
+          ref: 0fafc846396f266843fc00e0edded9360bfe6a65
+          path: .upstream/media-controls
+          persist-credentials: false
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Assemble
-        run: node scripts/assemble-scriptlets.mjs .upstream/uBlock dist "${{ steps.upstream.outputs.revision }}"
+        run: node scripts/assemble-scriptlets.mjs .upstream/uBlock dist "${{ steps.upstream.outputs.revision }}" .upstream/media-controls/media-controls.js
 
       - name: Verify output is loadable
         run: |

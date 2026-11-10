@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { applyRedditCompatibility } from './reddit-compatibility.mjs';
 
-const [source, output, revision] = process.argv.slice(2);
-if (!source || !output) {
-    throw new Error('Usage: node scripts/assemble-scriptlets.mjs <uBlock checkout> <output directory> [revision]');
+const [source, output, revision, mediaControls] = process.argv.slice(2);
+if (!source || !output || !mediaControls) {
+    throw new Error('Usage: node scripts/assemble-scriptlets.mjs <uBlock checkout> <output directory> <revision> <media-controls.js>');
 }
 
 const resources = path.resolve(source, 'src/js/resources');
@@ -19,6 +20,7 @@ const assembled = registeredScriptlets.map(item => ({
     dependencies: item.dependencies ?? [],
     permission: item.requiresTrust ? 1 : 0,
 }));
+applyRedditCompatibility(assembled, fs.readFileSync(mediaControls, 'utf8'));
 
 // A silent drop in coverage is worse than a failed build: the app keeps its
 // previous copy when this asset is missing, but not when it is merely thinner.
