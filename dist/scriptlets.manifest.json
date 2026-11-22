@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated": "2026-11-10T08:23:51.429Z",
+  "generated": "2026-11-22T12:38:24.288Z",
   "upstream": "https://github.com/gorhill/uBlock",
-  "revision": "7abf6543c09e6bd03202cf73fab1e7bd896d1371",
+  "revision": "5934db2a0437a50182c4a8f3da2e0941cf806253",
   "count": 153,
-  "bytes": 335695
+  "bytes": 335743
 }
