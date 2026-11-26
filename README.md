@@ -15,6 +15,25 @@ The [anyPWA](https://github.com/wallneradam/anyPWA) app downloads
 the scriptlets are GPL-3.0 and are therefore fetched by the device rather than
 redistributed through the App Store.
 
+## anyPWA Filters
+
+The app bundles `dist/anypwa-filters.json` for offline use and checks this
+repository for updates. The package contains filter rules and JavaScript that
+runs at document start.
+
+Edit `site-filters/filters.txt` for declarative rules or the JavaScript file for
+the affected site. Raise `site-filters/version.txt` and run
+`node site-filters/assemble.mjs` to regenerate the JSON published from
+`main`. To update the offline copy for an app release, copy the same JSON into
+the app checkout at `anyPWA/FilteringAssets/anypwa-filters.json`.
+
+Older releases still get the Reddit fix through `dist/scriptlets.json`.
+Keep that delivery path available during the app rollout.
+
+The files under `site-filters/` and the generated anyPWA Filters package are
+Copyright (C) 2026 Adam Wallner, distributed under GPL-3.0-or-later or a
+commercial licence from the copyright holder.
+
 ## License
 
 The assembled output is a derivative of uBlock Origin and is distributed under

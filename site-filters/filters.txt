@@ -1,0 +1,14 @@
+! Title: anyPWA Filters
+! Copyright (C) 2026 Adam Wallner
+! SPDX-License-Identifier: GPL-3.0-or-later OR LicenseRef-anyPWA-Commercial
+m.youtube.com##.ytmBackstagePostRendererHost
+music.youtube.com##.app-install-link
+music.youtube.com##:root:not(:has(ytmusic-app-layout[inert])) ytmusic-mealbar-promo-renderer
+reddit.com###open-app-header-cta
+! Release the Reddit scroll lock only when the app promotion owns it.
+reddit.com#@#+js(remove-class, scroll-is-blocked, body, stay)
+soundcloud.com##header [data-testid="sc-logo-link"] + div > button:not([data-testid="sign-in-button"])
+soundcloud.com##header [data-testid="open-in-app-link"]
+soundcloud.com##nav li:has(> a[href="/download"])
+soundcloud.com##footer > div:has([data-testid="ios-banner"])
+soundcloud.com##main div:has(> a > img[data-testid="ios-banner"])
