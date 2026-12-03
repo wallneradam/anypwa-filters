@@ -8,11 +8,11 @@
     const language = () => (document.documentElement.lang || navigator.language || 'en').toLowerCase();
     const copy = () => language().startsWith('hu') ? {
         all: 'Mind', playlist: 'Műsorlisták', artist: 'Előadók', album: 'Albumok', show: 'Podcastok',
-        search: 'Keresés a gyűjteményben', close: 'Bezárás', back: 'Vissza', loading: 'Betöltés…',
+        search: 'Keresés a gyűjteményben', back: 'Vissza', loading: 'Betöltés…',
         empty: 'Nincs találat.', failed: 'A gyűjtemény nem tölthető be teljesen.', retry: 'Újra',
     } : {
         all: 'All', playlist: 'Playlists', artist: 'Artists', album: 'Albums', show: 'Podcasts',
-        search: 'Search your library', close: 'Close', back: 'Back', loading: 'Loading…',
+        search: 'Search your library', back: 'Back', loading: 'Loading…',
         empty: 'No results.', failed: 'The complete library could not be loaded.', retry: 'Retry',
     };
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -44,13 +44,41 @@
     const returnStateKey = 'anyPWASpotifyLibraryReturn';
     const returnViews = new Map();
     let returnSequence = 0;
+    let activeTabbar = null;
+    const nativeTabSelection = new Map();
+    const restoreTabSelection = () => {
+        for (const [tab, previous] of nativeTabSelection) {
+            if (tab.getAttribute('aria-current') === 'false') tab.setAttribute('aria-current', previous);
+        }
+        nativeTabSelection.clear();
+        activeTabbar?.removeAttribute('data-anypwa-library-active');
+        activeTabbar = null;
+        document.querySelector(buttonSelector)?.removeAttribute('aria-current');
+    };
+    const selectLibraryTab = () => {
+        const tabbar = document.querySelector(tabSelector);
+        const button = tabbar?.querySelector(buttonSelector);
+        if (!view || !button) return;
+        if (activeTabbar !== tabbar) {
+            restoreTabSelection();
+            activeTabbar = tabbar;
+        }
+        if (!tabbar.hasAttribute('data-anypwa-library-active')) tabbar.dataset.anypwaLibraryActive = '';
+        if (button.getAttribute('aria-current') !== 'page') button.setAttribute('aria-current', 'page');
+        for (const tab of tabbar.querySelectorAll(':scope > a:not([data-anypwa-library-tab])[aria-current]')) {
+            const previous = tab.getAttribute('aria-current');
+            if (previous === 'false') continue;
+            if (!nativeTabSelection.has(tab)) nativeTabSelection.set(tab, previous);
+            tab.setAttribute('aria-current', 'false');
+        }
+    };
     const close = () => {
         loading?.abort();
         positionObserver?.disconnect();
         positionObserver = null;
         view?.panel.remove();
         view = null;
-        document.querySelector(buttonSelector)?.removeAttribute('aria-current');
+        restoreTabSelection();
     };
     const dismissLibrary = () => {
         const state = history.state;
@@ -315,15 +343,24 @@
             [data-anypwa-library-item] strong{font-weight:600;font-size:15px}
             [data-anypwa-library-item] small{color:#bdbdbd;font-size:13px;margin-top:3px}
             [data-anypwa-library-panel] [hidden]{display:none!important}
+            [data-anypwa-library-active] > a,
+            [data-anypwa-library-active] > a *{color:#b3b3b3!important}
+            [data-anypwa-library-active] > a[data-anypwa-library-tab],
+            [data-anypwa-library-active] > a[data-anypwa-library-tab] *{color:#fff!important}
+            [data-anypwa-library-active] > a[data-anypwa-library-tab]{opacity:1!important}
+            [data-anypwa-library-active] > a svg{fill:currentColor}
         `;
         const header = document.createElement('header');
         const heading = document.createElement('h1');
         heading.textContent = episodeCollection?.name || label;
-        const dismiss = document.createElement('button');
-        dismiss.type = 'button';
-        dismiss.textContent = episodeCollection ? copy().back : copy().close;
-        dismiss.onclick = episodeCollection ? () => open(label) : dismissLibrary;
-        header.append(heading, dismiss);
+        header.append(heading);
+        if (episodeCollection) {
+            const back = document.createElement('button');
+            back.type = 'button';
+            back.textContent = copy().back;
+            back.onclick = () => open(label);
+            header.append(back);
+        }
         const search = document.createElement('input');
         search.type = 'search';
         search.placeholder = copy().search;
@@ -356,7 +393,7 @@
         view = {panel, categories, search, status, retry, list, entries: new Map(saved?.entries), rendered: new Set(),
             libraryLabel: label, episodeCollection, type: saved?.type || 'all', completed: saved?.completed === true,
             emptyMessage: saved?.emptyMessage, error: false};
-        document.querySelector(buttonSelector)?.setAttribute('aria-current', 'page');
+        selectLibraryTab();
         updatePosition();
         const bottom = document.querySelector(tabSelector)?.parentElement?.parentElement;
         if (bottom) {
@@ -382,7 +419,10 @@
             if (!authenticated()) returnViews.clear();
             return;
         }
-        if (owned && owned.parentElement === tabbar) return;
+        if (owned && owned.parentElement === tabbar) {
+            if (view) selectLibraryTab();
+            return;
+        }
         // The shipped mobile layout rule hides the penultimate tab (the home-linked library)
         // and the download link. Keep both positions intact and insert the working tab before them.
         const children = [...tabbar.children];
@@ -407,11 +447,10 @@
             if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             event.stopImmediatePropagation();
-            if (view) dismissLibrary();
-            else open(library.textContent.trim());
+            if (!view || view.episodeCollection) open(library.textContent.trim());
         });
         tabbar.insertBefore(button, library);
-        if (view) button.setAttribute('aria-current', 'page');
+        if (view) selectLibraryTab();
     };
     document.addEventListener('click', event => {
         if (view && event.target.closest?.(tabSelector) && !event.target.closest?.(buttonSelector)) dismissLibrary();
