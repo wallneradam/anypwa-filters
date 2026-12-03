@@ -41,6 +41,9 @@
     let loading = null;
     let loadingTask = Promise.resolve();
     let positionObserver = null;
+    const returnStateKey = 'anyPWASpotifyLibraryReturn';
+    const returnViews = new Map();
+    let returnSequence = 0;
     const close = () => {
         loading?.abort();
         positionObserver?.disconnect();
@@ -49,12 +52,41 @@
         view = null;
         document.querySelector(buttonSelector)?.removeAttribute('aria-current');
     };
+    const dismissLibrary = () => {
+        const state = history.state;
+        if (state && returnViews.has(state[returnStateKey])) {
+            returnViews.delete(state[returnStateKey]);
+            const {[returnStateKey]: _, ...rest} = state;
+            history.replaceState(rest, '');
+        }
+        close();
+    };
     const updatePosition = () => {
         if (!view) return;
         const tabbar = document.querySelector(tabSelector)?.parentElement;
         const bottom = tabbar?.parentElement;
         const rect = bottom?.getBoundingClientRect();
         view.panel.style.bottom = (rect && rect.top > 0 && rect.top < innerHeight ? innerHeight - rect.top : 64) + 'px';
+    };
+    const navigateFromLibrary = path => {
+        if (!view) return;
+        const current = history.state && typeof history.state === 'object' ? history.state : {};
+        const index = Number.isInteger(current.idx) ? current.idx : 0;
+        const token = String(++returnSequence);
+        returnViews.delete(current[returnStateKey]);
+        returnViews.set(token, {
+            label: view.libraryLabel, episodeCollection: view.episodeCollection, type: view.type,
+            query: view.search.value, scrollTop: view.list.scrollTop, entries: new Map(view.entries),
+            completed: view.completed, emptyMessage: view.emptyMessage,
+            path: location.pathname + location.search + location.hash
+        });
+        if (returnViews.size > 8) returnViews.delete(returnViews.keys().next().value);
+        history.replaceState({...current, idx: index, [returnStateKey]: token}, '');
+        close();
+        // Keep the mobile router's history index and entry key consistent with a normal link navigation.
+        const next = {usr: null, key: Math.random().toString(36).slice(2, 10), idx: index + 1};
+        history.pushState(next, '', path);
+        dispatchEvent(new PopStateEvent('popstate', {state: next}));
     };
     const render = () => {
         if (!view) return;
@@ -104,9 +136,7 @@
                     open(view.libraryLabel, entry);
                     return;
                 }
-                close();
-                history.pushState({}, '', entry.path);
-                dispatchEvent(new PopStateEvent('popstate'));
+                navigateFromLibrary(entry.path);
             });
             return link;
         }));
@@ -262,7 +292,7 @@
         }
     };
 
-    const open = (label, episodeCollection = null) => {
+    const open = (label, episodeCollection = null, saved = null) => {
         close();
         const panel = document.createElement('section');
         panel.dataset.anypwaLibraryPanel = '';
@@ -292,12 +322,13 @@
         const dismiss = document.createElement('button');
         dismiss.type = 'button';
         dismiss.textContent = episodeCollection ? copy().back : copy().close;
-        dismiss.onclick = episodeCollection ? () => open(label) : close;
+        dismiss.onclick = episodeCollection ? () => open(label) : dismissLibrary;
         header.append(heading, dismiss);
         const search = document.createElement('input');
         search.type = 'search';
         search.placeholder = copy().search;
         search.setAttribute('aria-label', copy().search);
+        search.value = saved?.query || '';
         search.addEventListener('input', render);
         const categories = document.createElement('div');
         categories.dataset.anypwaLibraryCategories = '';
@@ -322,8 +353,9 @@
         list.dataset.anypwaLibraryList = '';
         panel.append(style, header, search, categories, status, retry, list);
         document.body.append(panel);
-        view = {panel, categories, search, status, retry, list, entries: new Map(), rendered: new Set(),
-            libraryLabel: label, type: 'all', completed: false, error: false};
+        view = {panel, categories, search, status, retry, list, entries: new Map(saved?.entries), rendered: new Set(),
+            libraryLabel: label, episodeCollection, type: saved?.type || 'all', completed: saved?.completed === true,
+            emptyMessage: saved?.emptyMessage, error: false};
         document.querySelector(buttonSelector)?.setAttribute('aria-current', 'page');
         updatePosition();
         const bottom = document.querySelector(tabSelector)?.parentElement?.parentElement;
@@ -332,6 +364,8 @@
             positionObserver.observe(bottom);
         }
         render();
+        if (saved) list.scrollTop = saved.scrollTop;
+        if (view.completed) return;
         loading = new AbortController();
         const signal = loading.signal;
         loadingTask = loadingTask.catch(() => {}).then(() => {
@@ -345,6 +379,7 @@
         if (!authenticated() || !tabbar) {
             owned?.remove();
             if (view) close();
+            if (!authenticated()) returnViews.clear();
             return;
         }
         if (owned && owned.parentElement === tabbar) return;
@@ -372,16 +407,21 @@
             if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             event.stopImmediatePropagation();
-            if (view) close();
+            if (view) dismissLibrary();
             else open(library.textContent.trim());
         });
         tabbar.insertBefore(button, library);
         if (view) button.setAttribute('aria-current', 'page');
     };
     document.addEventListener('click', event => {
-        if (view && event.target.closest?.(tabSelector) && !event.target.closest?.(buttonSelector)) close();
+        if (view && event.target.closest?.(tabSelector) && !event.target.closest?.(buttonSelector)) dismissLibrary();
     }, true);
-    addEventListener('popstate', close);
+    addEventListener('popstate', event => {
+        const saved = returnViews.get(event.state?.[returnStateKey]);
+        if (saved && authenticated() && saved.path === location.pathname + location.search + location.hash) {
+            open(saved.label, saved.episodeCollection, saved);
+        } else close();
+    });
     addEventListener('resize', updatePosition);
     new MutationObserver(install).observe(document, {childList: true, subtree: true});
     document.addEventListener('DOMContentLoaded', install, {once: true});
