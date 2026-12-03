@@ -14,7 +14,8 @@ ${read('reddit.js').trimEnd().split('\n').map(line => '        ' + line).join('\
     }
 })();`,
     read('youtube.js').trimEnd(),
-    read('youtube-music.js').trimEnd()
+    read('youtube-music.js').trimEnd(),
+    read('spotify.js').trimEnd()
 ].join('\n\n');
 const isolated = read('soundcloud.js').trimEnd();
 for (const source of [page, isolated]) new Script(`(function(homeHost, youtubeTestHosts) {\n${source}\n})`);
