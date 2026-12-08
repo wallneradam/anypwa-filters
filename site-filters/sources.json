@@ -1,0 +1,386 @@
+{
+  "schema": 2,
+  "lists": [
+    {
+      "filename": "easylist.txt",
+      "title": "EasyList",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/thirdparties/easylist/easylist.txt",
+      "licence": "CC-BY-SA-3.0",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 2132063,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "easyprivacy.txt",
+      "title": "EasyPrivacy",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/thirdparties/easylist/easyprivacy.txt",
+      "licence": "CC-BY-SA-3.0",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 1491538,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "urlhaus-filter.txt",
+      "title": "URLhaus malicious URLs",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/thirdparties/urlhaus-filter/urlhaus-filter-online.txt",
+      "licence": "CC0-1.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 17312490,
+      "maximumDownloadBytes": 32000000
+    },
+    {
+      "filename": "ublock-filters.txt",
+      "title": "uBlock Origin \u2014 filters",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 471021,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-2020.txt",
+      "title": "uBlock Origin \u2014 filters-2020",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2020.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 131606,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-2021.txt",
+      "title": "uBlock Origin \u2014 filters-2021",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2021.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 166524,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-2022.txt",
+      "title": "uBlock Origin \u2014 filters-2022",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2022.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 156500,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-2023.txt",
+      "title": "uBlock Origin \u2014 filters-2023",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2023.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 213606,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-2024.txt",
+      "title": "uBlock Origin \u2014 filters-2024",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2024.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 232901,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-2025.txt",
+      "title": "uBlock Origin \u2014 filters-2025",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2025.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 166790,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-2026.txt",
+      "title": "uBlock Origin \u2014 filters-2026",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2026.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 85261,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-general.txt",
+      "title": "uBlock Origin \u2014 filters-general",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 678543,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-filters-mobile.txt",
+      "title": "uBlock Origin \u2014 filters-mobile",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-mobile.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 20751,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-ubo-link-shorteners.txt",
+      "title": "uBlock Origin \u2014 ubo-link-shorteners",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/ubo-link-shorteners.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 118607,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-unbreak.txt",
+      "title": "uBlock Origin \u2014 unbreak",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/unbreak.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 280103,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-quick-fixes.txt",
+      "title": "uBlock Origin \u2014 quick-fixes",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/quick-fixes.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 76117,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-badware.txt",
+      "title": "uBlock Origin \u2014 badware",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 254870,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-resource-abuse.txt",
+      "title": "uBlock Origin \u2014 resource-abuse",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/resource-abuse.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 9180,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-privacy.txt",
+      "title": "uBlock Origin \u2014 privacy",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 182502,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "ublock-annoyances-cookies.txt",
+      "title": "uBlock Origin \u2014 annoyances-cookies",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances-cookies.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 374918,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-unbreak-root.txt",
+      "title": "Brave \u2014 unbreak",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-unbreak.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 117378,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-specific.txt",
+      "title": "Brave \u2014 specific",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-specific.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 10831,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-social.txt",
+      "title": "Brave \u2014 social",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-social.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 1272,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-unbreak-list.txt",
+      "title": "Brave \u2014 unbreak extras",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-unbreak.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 24,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-sugarcoat.txt",
+      "title": "Brave \u2014 SugarCoat",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-sugarcoat.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 385,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-android-specific.txt",
+      "title": "Brave \u2014 Android specific",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-android-specific.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 195,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-firstparty.txt",
+      "title": "Brave \u2014 first party",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 219922,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-firstparty-regional.txt",
+      "title": "Brave \u2014 first party regional",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty-regional.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 51376,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-cookie-specific.txt",
+      "title": "Brave \u2014 cookie specific",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-cookie-specific.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 23589,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "brave-ios-specific.txt",
+      "title": "Brave \u2014 iOS specific",
+      "url": "https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-ios-specific.txt",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 98491,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "fanboy-cookiemonster.txt",
+      "title": "Fanboy's Cookie Monster",
+      "url": "https://secure.fanboy.co.nz/fanboy-cookiemonster_ubo.txt",
+      "licence": "CC-BY-3.0",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 1202397,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "fanboy-cookie-specific.txt",
+      "title": "EasyList Cookie \u2014 specific",
+      "url": "https://secure.fanboy.co.nz/easylist_cookie_specific_uBO.txt",
+      "licence": "CC-BY-3.0",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 312479,
+      "maximumDownloadBytes": 16000000
+    },
+    {
+      "filename": "fanboy-mobile-notifications.txt",
+      "title": "Fanboy's Mobile Notifications",
+      "url": "https://secure.fanboy.co.nz/fanboy-mobile-notifications.txt",
+      "licence": "CC-BY-3.0",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": true,
+      "bytes": 50121,
+      "maximumDownloadBytes": 16000000
+    }
+  ],
+  "resources": [
+    {
+      "filename": "brave-scriptlets.json",
+      "title": "Brave redirect resources",
+      "url": "https://raw.githubusercontent.com/brave/adblock-resources/master/dist/resources.json",
+      "licence": "MPL-2.0",
+      "bundled": true,
+      "bytes": 596542
+    },
+    {
+      "filename": "scriptlets.json",
+      "title": "uBlock Origin scriptlets",
+      "url": "https://raw.githubusercontent.com/wallneradam/anypwa-filters/main/dist/scriptlets.json",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "bytes": 328176
+    }
+  ]
+}

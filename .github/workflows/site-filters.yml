@@ -26,5 +26,6 @@ jobs:
           node-version: '22'
       - name: Verify the published package matches its sources
         run: |
+          node --test site-filters/shorts-adapter.test.mjs
           node site-filters/assemble.mjs "$RUNNER_TEMP/anypwa-filters.json"
           cmp dist/anypwa-filters.json "$RUNNER_TEMP/anypwa-filters.json"

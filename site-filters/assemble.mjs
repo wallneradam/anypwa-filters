@@ -18,7 +18,10 @@ ${read('reddit.js').trimEnd().split('\n').map(line => '        ' + line).join('\
     read('spotify.js').trimEnd()
 ].join('\n\n');
 const isolated = read('soundcloud.js').trimEnd();
+const catalog = JSON.parse(read('sources.json'));
+const shortsAdapter = read('shorts-adapter.js').trimEnd();
+new Script(shortsAdapter);
 for (const source of [page, isolated]) new Script(`(function(homeHost, youtubeTestHosts) {\n${source}\n})`);
 
 const output = process.argv[2] ?? new URL('../dist/anypwa-filters.json', import.meta.url);
-writeFileSync(output, JSON.stringify({ schema: 1, version, rules: read('filters.txt'), page, isolated }, null, 2) + '\n');
+writeFileSync(output, JSON.stringify({ schema: 1, version, rules: read('filters.txt'), page, isolated, catalog, shortsAdapter }, null, 2) + '\n');
