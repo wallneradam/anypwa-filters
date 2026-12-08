@@ -55,6 +55,13 @@ are rejected; missing sources or compilation failures retain the active filter
 generation. Successfully applied catalogs remove retired downloaded list files.
 Existing browser sessions retain their filter generation.
 
+On launch and foreground activation, apps with startup package checks inspect
+anyPWA Filters after the startup delay (10 seconds), provided downloads are
+authorized. A newer package triggers a full source refresh without waiting for
+the daily deadline. An unchanged package keeps the 24-hour schedule; failed
+checks retain the usable copy and follow the source retry policy. The pending
+full refresh is persisted so a restart after the package check does not lose it.
+
 The Shorts adapter converts the original upstream script into a bootstrap and
 supplies its configuration over BroadcastChannel. It supports both the legacy
 `siteConfig` and the `config.settings` interface, enables only Shorts hiding,
