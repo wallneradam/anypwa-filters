@@ -44,9 +44,13 @@ files must remain in the catalog while another list references them. Optional
 invalid content. HTTP validators are scoped to the URL that supplied the copy.
 To retire a source, remove its entry and any includes that reference it. Keep
 the identifier when changing a URL so an existing downloaded copy stays usable.
+Use a new identifier for an intentional replacement with substantially different
+content, such as the URLhaus migration from URL rules to host rules. The size
+check also uses the previous downloaded byte count, so changing the expected
+byte count alone cannot migrate an existing large copy.
 
 `maximumDownloadBytes` sets each list's download ceiling (16 MB by default,
-64 MB maximum enforced by the app, also the combined raw list limit). URLHaus uses 32 MB. Resource documents keep
+64 MB maximum enforced by the app, also the combined raw list limit). Resource documents keep
 their 4 MB ceiling. The `bundled` flag cannot introduce a new offline asset:
 fallbacks must exist in the app's own manifest with the same licence.
 

@@ -24,15 +24,15 @@
       "maximumDownloadBytes": 16000000
     },
     {
-      "filename": "urlhaus-filter.txt",
-      "title": "URLhaus malicious URLs",
+      "filename": "urlhaus-hosts.txt",
+      "title": "URLhaus malicious hosts",
       "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/thirdparties/urlhaus-filter/urlhaus-filter-online.txt",
       "licence": "CC0-1.0",
       "bundled": true,
       "permissions": 1,
       "isRoot": true,
-      "bytes": 17312490,
-      "maximumDownloadBytes": 32000000
+      "bytes": 42829,
+      "maximumDownloadBytes": 16000000
     },
     {
       "filename": "ublock-filters.txt",
