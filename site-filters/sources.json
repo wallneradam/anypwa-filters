@@ -123,6 +123,17 @@
       "maximumDownloadBytes": 16000000
     },
     {
+      "filename": "ublock-filters-2027.txt",
+      "title": "uBlock Origin \u2014 filters-2027",
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2027.txt",
+      "licence": "GPL-3.0-or-later",
+      "bundled": false,
+      "permissions": 1,
+      "isRoot": false,
+      "bytes": 292,
+      "maximumDownloadBytes": 16000000
+    },
+    {
       "filename": "ublock-filters-general.txt",
       "title": "uBlock Origin \u2014 filters-general",
       "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-general.txt",
