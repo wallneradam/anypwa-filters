@@ -12,3 +12,4 @@ soundcloud.com##header [data-testid="open-in-app-link"]
 soundcloud.com##nav li:has(> a[href="/download"])
 soundcloud.com##footer > div:has([data-testid="ios-banner"])
 soundcloud.com##main div:has(> a > img[data-testid="ios-banner"])
+rumble.com##header rum-unified-payment-form-trigger[step="value-prop"] > button
